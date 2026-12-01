@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { writeJson } from "../lib/output.js";
 
 export async function extractSEOMetadata(page) {
   const seoMeta = await page.evaluate(() => {
@@ -10,8 +10,5 @@ export async function extractSEOMetadata(page) {
     };
   });
 
-  writeFileSync(
-    "audit-results/seo-meta.json",
-    JSON.stringify(seoMeta, null, 2)
-  );
+  writeJson("seo-meta.json", seoMeta);
 }

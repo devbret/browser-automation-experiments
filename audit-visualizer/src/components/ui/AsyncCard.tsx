@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
+import type { JsonState } from "../../hooks/useJson";
 import { Card } from "./Card";
 import { EmptyState } from "./EmptyState";
-
-type JsonState<T> = { data: T | null; error: string | null };
+import { LoadError } from "./LoadError";
 
 type AsyncCardProps<T> = {
   state: JsonState<T>;
@@ -33,11 +33,7 @@ export function AsyncCard<T>({
 }: AsyncCardProps<T>) {
   let body: ReactNode;
   if (state.error) {
-    body = (
-      <p className="rounded-lg bg-rose-50 px-3 py-6 text-center text-sm font-medium text-rose-600">
-        Failed to load: {state.error}
-      </p>
-    );
+    body = <LoadError message={state.error} />;
   } else if (state.data === null) {
     body = (
       <div className="animate-pulse space-y-3 py-4">

@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { writeJson } from "../lib/output.js";
 
 export async function startCoverage(page) {
   await Promise.all([
@@ -13,12 +13,6 @@ export async function saveCoverageData(page) {
     page.coverage.stopCSSCoverage(),
   ]);
 
-  writeFileSync(
-    "audit-results/js-coverage.json",
-    JSON.stringify(jsCoverage, null, 2)
-  );
-  writeFileSync(
-    "audit-results/css-coverage.json",
-    JSON.stringify(cssCoverage, null, 2)
-  );
+  writeJson("js-coverage.json", jsCoverage);
+  writeJson("css-coverage.json", cssCoverage);
 }

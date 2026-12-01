@@ -1,17 +1,11 @@
-import { writeFileSync } from "fs";
+import { writeJson } from "../lib/output.js";
 
 export async function saveCookiesAndStorage(page) {
   const cookies = await page.cookies();
   const localStorage = await page.evaluate(() => ({ ...localStorage }));
   const sessionStorage = await page.evaluate(() => ({ ...sessionStorage }));
 
-  writeFileSync("audit-results/cookies.json", JSON.stringify(cookies, null, 2));
-  writeFileSync(
-    "audit-results/local-storage.json",
-    JSON.stringify(localStorage, null, 2)
-  );
-  writeFileSync(
-    "audit-results/session-storage.json",
-    JSON.stringify(sessionStorage, null, 2)
-  );
+  writeJson("cookies.json", cookies);
+  writeJson("local-storage.json", localStorage);
+  writeJson("session-storage.json", sessionStorage);
 }

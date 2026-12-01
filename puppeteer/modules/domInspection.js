@@ -1,6 +1,6 @@
-import { writeFileSync } from "fs";
+import { writeText } from "../lib/output.js";
 
 export async function inspectDOM(page) {
   const headline = await page.$eval("h1", (el) => el.innerText);
-  writeFileSync("audit-results/headline.txt", headline);
+  writeText("headline.txt", headline);
 }

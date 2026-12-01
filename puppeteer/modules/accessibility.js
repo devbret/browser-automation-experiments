@@ -1,10 +1,10 @@
-import { writeFileSync } from "fs";
+import { createRequire } from "module";
+import { writeJson } from "../lib/output.js";
 
-export async function runAccessibilityAudit(page, require) {
+const require = createRequire(import.meta.url);
+
+export async function runAccessibilityAudit(page) {
   await page.addScriptTag({ path: require.resolve("axe-core") });
   const accessibility = await page.evaluate(async () => await window.axe.run());
-  writeFileSync(
-    "audit-results/accessibility-report.json",
-    JSON.stringify(accessibility, null, 2)
-  );
+  writeJson("accessibility-report.json", accessibility);
 }

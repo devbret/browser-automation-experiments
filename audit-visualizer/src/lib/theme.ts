@@ -56,6 +56,12 @@ export function scoreColor(score: number): string {
   return "#f43f5e";
 }
 
+export function unusedColor(pct: number): string {
+  if (pct >= 50) return "#f43f5e";
+  if (pct >= 25) return "#f59e0b";
+  return "#10b981";
+}
+
 export function consoleTypeColor(type: string): string {
   switch (type) {
     case "error":

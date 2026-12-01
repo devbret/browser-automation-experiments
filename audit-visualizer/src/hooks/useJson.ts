@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-type JsonState<T> = {
+export type JsonState<T> = {
   data: T | null;
   error: string | null;
 };
