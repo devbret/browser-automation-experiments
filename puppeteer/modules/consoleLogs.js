@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { writeJson } from "../lib/output.js";
 
 export function trackConsoleMessages(page) {
   const consoleMessages = [];
@@ -12,8 +12,5 @@ export function trackConsoleMessages(page) {
 }
 
 export function saveConsoleMessages(consoleMessages) {
-  writeFileSync(
-    "audit-results/console-logs.json",
-    JSON.stringify(consoleMessages, null, 2)
-  );
+  writeJson("console-logs.json", consoleMessages);
 }

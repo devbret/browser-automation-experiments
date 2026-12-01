@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { writeJson } from "../lib/output.js";
 
 export function trackThirdPartyRequests(page, targetHostname) {
   const thirdPartyRequests = [];
@@ -23,8 +23,5 @@ export function saveThirdPartySummary(thirdPartyRequests) {
     acc[host] = (acc[host] || 0) + 1;
     return acc;
   }, {});
-  writeFileSync(
-    "audit-results/third-party-requests.json",
-    JSON.stringify(summary, null, 2)
-  );
+  writeJson("third-party-requests.json", summary);
 }

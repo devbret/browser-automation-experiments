@@ -1,13 +1,5 @@
-import { useMemo, useState, type ReactNode } from "react";
-
-export type Column<T> = {
-  key: string;
-  header: string;
-  render?: (row: T) => ReactNode;
-  sortValue?: (row: T) => string | number;
-  align?: "left" | "right" | "center";
-  headerClassName?: string;
-};
+import { useTableState } from "../../hooks/useTableState";
+import type { Column, SortState } from "../../types/table";
 
 type DataTableProps<T> = {
   columns: Column<T>[];
@@ -15,7 +7,7 @@ type DataTableProps<T> = {
   rowKey: (row: T, index: number) => string | number;
   filterText?: (row: T) => string;
   filterPlaceholder?: string;
-  initialSort?: { key: string; dir: "asc" | "desc" };
+  initialSort?: SortState;
   pageSize?: number;
 };
 
@@ -34,40 +26,16 @@ export function DataTable<T>({
   initialSort,
   pageSize = 8,
 }: DataTableProps<T>) {
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<{ key: string; dir: "asc" | "desc" } | null>(
-    initialSort ?? null
-  );
-  const [expanded, setExpanded] = useState(false);
-
-  const filtered = useMemo(() => {
-    if (!filterText || !query.trim()) return rows;
-    const q = query.trim().toLowerCase();
-    return rows.filter((r) => filterText(r).toLowerCase().includes(q));
-  }, [rows, query, filterText]);
-
-  const sorted = useMemo(() => {
-    if (!sort) return filtered;
-    const col = columns.find((c) => c.key === sort.key);
-    if (!col?.sortValue) return filtered;
-    const dir = sort.dir === "asc" ? 1 : -1;
-    return [...filtered].sort((a, b) => {
-      const av = col.sortValue!(a);
-      const bv = col.sortValue!(b);
-      if (av < bv) return -1 * dir;
-      if (av > bv) return 1 * dir;
-      return 0;
-    });
-  }, [filtered, sort, columns]);
-
-  const visible = expanded ? sorted : sorted.slice(0, pageSize);
-
-  const toggleSort = (key: string) =>
-    setSort((prev) =>
-      prev?.key === key
-        ? { key, dir: prev.dir === "asc" ? "desc" : "asc" }
-        : { key, dir: "asc" }
-    );
+  const {
+    query,
+    setQuery,
+    sort,
+    toggleSort,
+    expanded,
+    toggleExpanded,
+    visible,
+    total,
+  } = useTableState({ columns, rows, filterText, initialSort, pageSize });
 
   return (
     <div>
@@ -75,10 +43,7 @@ export function DataTable<T>({
         <input
           type="text"
           value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setExpanded(false);
-          }}
+          onChange={(e) => setQuery(e.target.value)}
           placeholder={filterPlaceholder}
           className="mb-3 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 outline-none transition focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100"
         />
@@ -141,12 +106,12 @@ export function DataTable<T>({
           </tbody>
         </table>
       </div>
-      {sorted.length > pageSize && (
+      {total > pageSize && (
         <button
-          onClick={() => setExpanded((v) => !v)}
+          onClick={toggleExpanded}
           className="mt-3 text-xs font-semibold text-indigo-600 hover:text-indigo-800"
         >
-          {expanded ? "Show less" : `Show all ${sorted.length}`}
+          {expanded ? "Show less" : `Show all ${total}`}
         </button>
       )}
     </div>

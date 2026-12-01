@@ -1,5 +1,5 @@
-import { writeFileSync } from "fs";
 import fetch from "node-fetch";
+import { writeJson } from "../lib/output.js";
 
 const CONCURRENCY = 8;
 const TIMEOUT_MS = 10000;
@@ -46,8 +46,5 @@ export async function detectBrokenLinks(page) {
     linkStatuses.push(...(await Promise.all(batch.map(checkLink))));
   }
 
-  writeFileSync(
-    "audit-results/link-statuses.json",
-    JSON.stringify(linkStatuses, null, 2)
-  );
+  writeJson("link-statuses.json", linkStatuses);
 }

@@ -1,7 +1,8 @@
 import { useJson } from "../../hooks/useJson";
 import type { PerformanceTiming } from "../../types/audit";
 import { AsyncCard } from "../ui/AsyncCard";
-import { BarChart, type BarDatum } from "../charts/BarChart";
+import type { BarDatum } from "../../types/chart";
+import { BarChart } from "../charts/BarChart";
 import { palette } from "../../lib/theme";
 import { formatMs } from "../../lib/format";
 

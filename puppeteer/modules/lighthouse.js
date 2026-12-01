@@ -1,9 +1,10 @@
-import { writeFileSync } from "fs";
 import lighthouse from "lighthouse";
+import { DEBUG_PORT } from "../lib/config.js";
+import { writeJson, writeText } from "../lib/output.js";
 
 export async function runLighthouseAudit(url) {
   return await lighthouse(url, {
-    port: 9222,
+    port: DEBUG_PORT,
     output: ["json"],
     logLevel: "info",
   });
@@ -17,9 +18,6 @@ export async function saveLighthouseScores(result) {
     bestPractices: categories["best-practices"].score * 100,
     seo: categories.seo.score * 100,
   };
-  writeFileSync(
-    "audit-results/lighthouse-scores.json",
-    JSON.stringify(scores, null, 2)
-  );
-  writeFileSync("audit-results/lighthouse-report.json", result.report[0]);
+  writeJson("lighthouse-scores.json", scores);
+  writeText("lighthouse-report.json", result.report[0]);
 }

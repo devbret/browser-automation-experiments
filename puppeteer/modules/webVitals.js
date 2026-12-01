@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { writeJson } from "../lib/output.js";
 
 export async function getWebVitals(page) {
   const webVitals = await page.evaluate(() => {
@@ -8,8 +8,5 @@ export async function getWebVitals(page) {
       startTime: entry.startTime,
     }));
   });
-  writeFileSync(
-    "audit-results/web-vitals.json",
-    JSON.stringify(webVitals, null, 2)
-  );
+  writeJson("web-vitals.json", webVitals);
 }

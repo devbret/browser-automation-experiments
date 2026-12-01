@@ -1,7 +1,8 @@
 import { useJson } from "../../hooks/useJson";
 import type { ThirdPartyRequests } from "../../types/audit";
 import { AsyncCard } from "../ui/AsyncCard";
-import { HBarChart, type HBarDatum } from "../charts/HBarChart";
+import type { HBarDatum } from "../../types/chart";
+import { HBarChart } from "../charts/HBarChart";
 import { gradients, palette } from "../../lib/theme";
 
 export function ThirdPartyPanel() {

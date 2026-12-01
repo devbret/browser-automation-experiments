@@ -1,39 +1,10 @@
 import { useJson } from "../../hooks/useJson";
-import type { Cookie, Cookies, StorageDump } from "../../types/audit";
+import type { Cookies, StorageDump } from "../../types/audit";
 import { Card } from "../ui/Card";
-import { DataTable, type Column } from "../ui/DataTable";
-import { Badge } from "../ui/Badge";
+import { LoadError } from "../ui/LoadError";
+import { DataTable } from "../ui/DataTable";
 import { EmptyState } from "../ui/EmptyState";
-
-const columns: Column<Cookie>[] = [
-  {
-    key: "name",
-    header: "Name",
-    sortValue: (r) => r.name,
-    render: (r) => (
-      <span className="font-mono text-xs font-semibold text-slate-700">
-        {r.name}
-      </span>
-    ),
-  },
-  {
-    key: "domain",
-    header: "Domain",
-    sortValue: (r) => r.domain ?? "",
-    render: (r) => <span className="text-xs text-slate-500">{r.domain}</span>,
-  },
-  {
-    key: "flags",
-    header: "Flags",
-    render: (r) => (
-      <div className="flex flex-wrap gap-1">
-        {r.secure && <Badge color="#10b981">Secure</Badge>}
-        {r.httpOnly && <Badge color="#3b82f6">HttpOnly</Badge>}
-        {r.sameSite && <Badge color="#8b5cf6">SameSite={String(r.sameSite)}</Badge>}
-      </div>
-    ),
-  },
-];
+import { cookieColumns } from "../tables/cookieColumns";
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
@@ -62,9 +33,7 @@ export function StoragePanel() {
       icon="🍪"
     >
       {error ? (
-        <p className="rounded-lg bg-rose-50 px-3 py-6 text-center text-sm font-medium text-rose-600">
-          Failed to load: {error}
-        </p>
+        <LoadError message={error} />
       ) : loading ? (
         <div className="h-32 animate-pulse rounded-xl bg-slate-100" />
       ) : (
@@ -79,7 +48,7 @@ export function StoragePanel() {
           </div>
           {cookies.data!.length > 0 ? (
             <DataTable
-              columns={columns}
+              columns={cookieColumns}
               rows={cookies.data!}
               rowKey={(r, i) => `${r.name}-${i}`}
               filterText={(r) => `${r.name} ${r.domain ?? ""}`}

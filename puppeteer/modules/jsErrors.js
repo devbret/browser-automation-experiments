@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { writeJson } from "../lib/output.js";
 
 export function trackJSErrors(page) {
   const jsErrors = [];
@@ -7,8 +7,5 @@ export function trackJSErrors(page) {
 }
 
 export function saveJSErrors(jsErrors) {
-  writeFileSync(
-    "audit-results/js-errors.json",
-    JSON.stringify(jsErrors, null, 2)
-  );
+  writeJson("js-errors.json", jsErrors);
 }

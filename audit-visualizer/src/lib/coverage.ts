@@ -16,6 +16,8 @@ export type CoverageSummary = {
   rows: CoverageRow[];
 };
 
+export type CoverageFileRow = CoverageRow & { kind: "JS" | "CSS" };
+
 function usedBytes(entry: CoverageEntry): number {
   return entry.ranges.reduce((sum, r) => sum + (r.end - r.start), 0);
 }
@@ -45,4 +47,14 @@ export function summarizeCoverage(report: CoverageReport): CoverageSummary {
     unusedPct: total > 0 ? unused / total : 0,
     rows: rows.sort((a, b) => b.unused - a.unused),
   };
+}
+
+export function coverageFileRows(
+  js: CoverageSummary,
+  css: CoverageSummary
+): CoverageFileRow[] {
+  return [
+    ...js.rows.map((r) => ({ ...r, kind: "JS" as const })),
+    ...css.rows.map((r) => ({ ...r, kind: "CSS" as const })),
+  ];
 }

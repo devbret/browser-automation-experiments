@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { writeJson } from "../lib/output.js";
 
 export function trackPayloadSize(page) {
   const state = { totalBytes: 0, responseCount: 0 };
@@ -13,17 +13,10 @@ export function trackPayloadSize(page) {
 }
 
 export function savePayloadSize(state) {
-  writeFileSync(
-    "audit-results/payload-size.json",
-    JSON.stringify(
-      {
-        totalBytes: state.totalBytes,
-        totalKB: +(state.totalBytes / 1024).toFixed(2),
-        totalMB: +(state.totalBytes / (1024 * 1024)).toFixed(2),
-        responseCount: state.responseCount,
-      },
-      null,
-      2
-    )
-  );
+  writeJson("payload-size.json", {
+    totalBytes: state.totalBytes,
+    totalKB: +(state.totalBytes / 1024).toFixed(2),
+    totalMB: +(state.totalBytes / (1024 * 1024)).toFixed(2),
+    responseCount: state.responseCount,
+  });
 }
